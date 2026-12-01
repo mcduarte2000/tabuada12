@@ -17,6 +17,24 @@ As versões correspondem aos commits indicados nas ligações no fim do ficheiro
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-01
+
+### Alterado
+
+- **As quatro contas mais difíceis saem do jogo.** `11 x 11`, `11 x 12`,
+  `12 x 11` e `12 x 12` deixam de ser perguntadas em qualquer nível. O nível 1
+  não é afetado, porque só vai até à tabuada do 10; do nível 2 ao 6 o conjunto
+  de contas passa de 121 para 117 e o maior produto perguntado passa de 144
+  para 120. O resto das tabuadas do 11 e do 12 continua a ser perguntado.
+- **A escolha de mascote mostra tudo de uma vez.** Os mascotes passam a ser
+  vinte, em quatro linhas de cinco, todos visíveis no ecrã sem deslizar. O
+  carrossel horizontal, os pontos de página e a dica «Desliza para ver mais»
+  desapareceram, e as dez personagens que saíram (dinossauro, dragão, unicórnio,
+  polvo, borboleta, joaninha, caranguejo, caracol, baleia e golfinho) foram
+  removidas com as respetivas imagens e frases.
+- As imagens de instalação foram refeitas a 780x1688 e o manifesto passa a
+  declarar esse tamanho, que antes não batia com os ficheiros.
+
 ## [1.8.2] - 2026-11-11
 
 ### Alterado
@@ -409,6 +427,7 @@ Primeira versão publicada.
   créditos.
 
 [Unreleased]: https://github.com/mcduarte2000/tabuada12/compare/v1.8.2...main
+[1.9.0]: https://github.com/mcduarte2000/tabuada12/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/mcduarte2000/tabuada12/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/mcduarte2000/tabuada12/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/mcduarte2000/tabuada12/compare/v1.7.0...v1.8.0

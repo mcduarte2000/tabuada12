@@ -80,7 +80,7 @@ is a prerequisite for both.
   shortcut.
 - The maskable icon is a dedicated asset with the artwork inside the 80 % safe
   zone, so Android can crop it to any launcher shape.
-- `sw.js` precaches the shell, all 30 mascot SVGs, the icons and the
+- `sw.js` precaches the shell, all 20 mascot SVGs, the icons and the
   screenshots. Navigation uses network-first with a cache fallback, so a deploy
   is picked up on the next online visit while offline still works. Static
   assets are cache-first.

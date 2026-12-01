@@ -32,9 +32,9 @@ C4Container
 | File | Role |
 | --- | --- |
 | `index.html` | Document shell, setup form, game screen, stat panel, keypad, licence and privacy dialog, inline SVG icons. |
-| `styles.css` | Material Design 3 tokens, light and dark palettes, layout, components, motion. Mascot picker is a horizontal carousel with page dots and a scroll hint; line heights are unitless so text scales with the system font size; the header sits at the top of the page and stacks a left-aligned row with the static app icon and title above a right-aligned row of action buttons, while the speaking mascot and its name render beside the speech bubble. |
+| `styles.css` | Material Design 3 tokens, light and dark palettes, layout, components, motion. The mascot picker is a fixed five-column, four-row grid of twenty options, all visible without scrolling; line heights are unitless so text scales with the system font size; the header sits at the top of the page and stacks a left-aligned row with the static app icon and title above a right-aligned row of action buttons, while the speaking mascot and its name render beside the speech bubble. |
 | `app.js` | Entire game logic in one IIFE, ES5 syntax. |
-| `mascots.js` | `window.MASCOTS` list (30 entries: id, name, image path, background colour) and `window.FALLBACK_CONTENT`. |
+| `mascots.js` | `window.MASCOTS` list (20 entries: id, name, image path, background colour) and `window.FALLBACK_CONTENT`. |
 | `music.js` | Background music engine and the radio bar. Plays note data through Tone.js, owns the eight instruments, volume, play/stop and the cookie that remembers the choice. Exposes `window.MusicEngine`; contains no game logic, so a music fault cannot break a question. |
 | `assets/music/tracks.js` | `window.MUSIC_TRACKS`: 18 traditional tunes as `[note, duration]` pairs, plus title, origin, credit, country, era, one-line history and source URL. Generated at authoring time from public ABC notation with `music21`; never edited by hand. |
 | `musicas.html`, `musicas.css`, `musicas.js` | The music page: every tune with its story and a play button, reusing `window.MusicEngine`. |
@@ -42,7 +42,7 @@ C4Container
 | `content.json` | Per-mascot phrase pools and generic pools, fetched at runtime. |
 | `manifest.webmanifest` | PWA metadata: name, standalone display, five icons (any and maskable), two phone screenshots, one shortcut. |
 | `sw.js` | Service worker: precaches the shell, all mascots and the font, network-first for navigations, cache-first for same-origin assets. No third-party handling. |
-| `assets/mascots/fluent/*.svg` | 30 Fluent Emoji mascots plus the upstream MIT licence. |
+| `assets/mascots/fluent/*.svg` | 20 Fluent Emoji mascots plus the upstream MIT licence. |
 | `assets/icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
 | `assets/icon-maskable.svg`, `icon-maskable-192.png`, `icon-maskable-512.png` | Maskable icon with the artwork inside the 80 % safe zone. |
 | `assets/screenshot-setup.png`, `screenshot-game.png` | 780x1688 screenshots used by the Android install prompt. |
@@ -55,10 +55,10 @@ C4Container
 
 | Block | Representative functions | Responsibility |
 | --- | --- | --- |
-| Constants and state | `STORAGE`, `COOKIE`, `PROGRESS_TTL`, `PROFILE_TTL`, `COOKIE_LIMIT`, `PRIORITY`, `state` | Single source of truth for magic numbers and mutable session data. |
+| Constants and state | `STORAGE`, `COOKIE`, `PROGRESS_TTL`, `PROFILE_TTL`, `COOKIE_LIMIT`, `PRIORITY`, `EXCLUDED_FACTS`, `state` | Single source of truth for magic numbers, the facts removed from the pool, and mutable session data. |
 | Persistence | `readStored`, `writeStored`, `setCookie`, `getCookie`, `setProfileCookies`, `readProfileCookies`, `readProgress`, `saveProgress`, `encodeProgress`, `decodeProgress`, `readRecords`, `writeRecords`, `encodeRecords`, `decodeRecords` | Dual-write profile, progress and top-10 records; progress expires after 24 h, name, mascot and records after one year; tolerate corrupt or missing data. |
 | Content and phrasing | `fill`, `phrases`, `mascotPhrases`, `pickFresh`, `loadContent` | Load `content.json`, substitute placeholders, avoid repeating the previous phrase. |
-| Adaptive selection | `factKey`, `factWeight`, `chooseFact`, `recordResult` | Weighted random choice per fact, restricted to the current level's fact range. |
+| Adaptive selection | `factKey`, `factWeight`, `chooseFact`, `recordResult` | Weighted random choice per fact, restricted to the current level's fact range minus `EXCLUDED_FACTS`. |
 | Levels | `LEVELS`, `levelConfig`, `nextLevelConfig`, `readLevel`, `writeLevel`, `renderLevel`, `checkLevelUp`, `showLevelUp`, `hideLevelUp` | Six levels with their fact range, time limit and equation mix; unlock thresholds; celebration overlay; one-year persistence. |
 | Question shape | `buildQuestion`, `questionAnswer`, `questionLabel`, `renderQuestion`, `answerSlot` | Product questions and missing-factor equations; the answer slot moves to the unknown position. |
 | Countdown | `remainingTime`, `armDeadline`, `startQuestionTimer`, `startQuestionTimerFrom`, `resetTimerDisplay`, `pauseTimer`, `resumeTimer`, `hasPauseReason`, `clearPauseReasons`, `timeUp` | Single-owner countdown spanning both attempts of a question. Named pause reasons stack (hidden tab, open dialog, level-up, setup); expiry always resolves the question as a miss. See [ADR-0009](./adr/0009-timer-and-input-honesty.md). |
@@ -179,6 +179,6 @@ C4Deployment
 | Theming | CSS custom properties on `:root`, switched with `data-theme="light"` or `"dark"` on `<html>`. The value is stored and applied before first paint by a small inline script to avoid a flash. |
 | Error tolerance | Every storage read and write is wrapped in `try`/`catch`. Corrupt cookies, expired progress and failed fetches all degrade to a working game. |
 | Accessibility | Semantic headings, `<button>` for every control, `aria-pressed` on toggles, `aria-live` on the mascot bubble and the screen-reader question, focus-visible outlines, `prefers-reduced-motion` disables animation. Layout tolerates enlarged system fonts: unitless line heights, wrapping statistic items and a two-line header subtitle. |
-| Motion | Short durations (90-560 ms), standard and emphasised easing curves; all motion is decorative and optional. The carousel hint pulses with a 1.6 s nudge animation and stops when disabled by reduced-motion. |
+| Motion | Short durations (90-560 ms), standard and emphasised easing curves; all motion is decorative and optional. The mascot grid is static, so no scrolling affordance is needed and nothing pulses. |
 | Transparency | A dialog reachable from every screen states the licence and the local-only storage policy. Its text is static HTML, so it cannot drift from the code by rendering user data. |
 | Security | No `innerHTML` with user input. The only dynamic HTML is a fixed icon table. No eval, no remote scripts. Cookies are `SameSite=Lax`, `Secure` on HTTPS, and hold no identifiers. |

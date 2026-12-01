@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#222;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden}
+iframe{border:0;display:block;margin:0;background:#fff}
+pre{display:none}
+</style></head><body>
+<iframe id="f" src="/__preview.html"></iframe>
+<pre id="out">waiting</pre>
+<script>
+var q = new URLSearchParams(location.search);
+var w = +(q.get('w') || 320), h = +(q.get('h') || 568);
+var f = document.getElementById('f');
+f.width = w; f.height = h;
+setTimeout(function () {
+  try {
+    var doc = f.contentDocument;
+    var m = doc.getElementById('measure');
+    var out = m ? m.textContent : 'no measure';
+    document.getElementById('out').textContent = w + 'x' + h + ' -> ' + out;
+    document.title = 'm::' + out;
+  } catch (e) {
+    document.getElementById('out').textContent = 'error ' + e.message;
+  }
+}, 2500);
+</script>
+</body></html>

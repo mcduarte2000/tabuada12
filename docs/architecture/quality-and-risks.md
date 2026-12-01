@@ -9,7 +9,7 @@ sections 10 and 11.
 
 | Attribute | Requirement | Where it is handled |
 | --- | --- | --- |
-| Functional suitability | Every fact from 1x1 to 12x12 can appear; answers are validated against the exact product. | `chooseFact()`, `submit()` |
+| Functional suitability | Every fact in the level's pool can appear; answers are validated against the exact product. The four facts with both factors above ten are excluded by design. | `chooseFact()`, `EXCLUDED_FACTS`, `submit()` |
 | Functional suitability | A failed fact reappears sooner than a mastered fact. | `factWeight()` |
 | Usability | First question reachable in under 30 seconds without reading text. | Setup flow: name, mascot, play |
 | Usability | The child is never blocked: a second mistake reveals the answer and advances. | `submit()` reveal branch |
