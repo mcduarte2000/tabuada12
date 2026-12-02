@@ -36,7 +36,7 @@ licence above.
 - **Source:** https://github.com/microsoft/fluentui-emoji
 - **Licence:** MIT (full text in
   `assets/mascots/fluent/LICENSE-fluentui-emoji.md`)
-- **Files:** the 30 SVG files in `assets/mascots/fluent/`:
+- **Files:** the 20 SVG files in `assets/mascots/fluent/`:
 
   | File | Mascot name in the app |
   | --- | --- |
@@ -60,16 +60,6 @@ licence above.
   | `pato.svg` | Pato-Rico |
   | `tartaruga.svg` | Casquinha |
   | `sapo.svg` | Saltitão |
-  | `dinossauro.svg` | Dino |
-  | `dragao.svg` | Fumacinha |
-  | `unicornio.svg` | Estrelinha |
-  | `polvo.svg` | Polvinho |
-  | `borboleta.svg` | Colorida |
-  | `joaninha.svg` | Pintinhas |
-  | `caranguejo.svg` | Pinças |
-  | `caracol.svg` | Devagarinho |
-  | `baleia.svg` | Jorjinha |
-  | `golfinho.svg` | Bolhinha |
 
   The files were renamed to Portuguese slugs and copied into this repository.
   The artwork itself was not modified.

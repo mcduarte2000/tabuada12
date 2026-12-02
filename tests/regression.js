@@ -148,20 +148,42 @@ function staticTests() {
     /\.stat--correct[^}]*var\(--success\)/.test(css) && /\.stat--miss[^}]*var\(--md-error\)/.test(css),
     'Acertos must read green and Falhas red');
 
-  check('carousel has no mandatory snap', /scroll-snap-type/.test(css) === false,
-    'mandatory snapping made short Android swipes spring back');
+  check('the mascot grid is five columns of four rows', (function () {
+    var grid = css.match(/\.mascot-grid\s*\{([^}]*)\}/);
+    if (!grid) return false;
 
-  check('carousel allows horizontal pan', /\.mascot-grid\s*\{[^}]*touch-action:\s*pan-x/.test(css),
-    'touch-action manipulation blocks native horizontal scrolling on Android');
+    return /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/.test(grid[1]) &&
+      /display:\s*grid/.test(grid[1]);
+  })(), 'twenty mascots must be visible at once as 5 columns by 4 rows');
 
-  check('carousel exposes page dots', /id="mascotPages"/.test(html) && /\.mascot-pages/.test(css),
-    'dot indicators show that more mascots exist');
+  check('the mascot grid never scrolls sideways', (function () {
+    var grid = css.match(/\.mascot-grid\s*\{([^}]*)\}/);
+    if (!grid) return false;
 
-  check('carousel exposes drag hint', /id="mascotHint"/.test(html),
-    'a visible hint is required because the row is not obviously scrollable');
+    return !/overflow-x:\s*(auto|scroll)/.test(grid[1]) &&
+      !/scroll-snap-type/.test(css) &&
+      /id="mascotPages"/.test(html) === false &&
+      /id="mascotHint"/.test(html) === false;
+  })(), 'the carousel, its page dots and its drag hint are gone; nothing to swipe');
 
   var mascots = content.mascotes;
-  check('content has 30 mascots', mascots.length === 30, 'found ' + mascots.length);
+  check('content has 20 mascots', mascots.length === 20, 'found ' + mascots.length);
+
+  check('the mascot list, the phrases and the shell agree', (function () {
+    var listed = (read('mascots.js').match(/id: '([a-z]+)'/g) || []).map(function (id) {
+      return id.slice(5, -1);
+    });
+    var shell = (read('sw.js').match(/var MASCOTS = \[([\s\S]*?)\];/) || ['', ''])[1];
+    var precached = (shell.match(/'([a-z]+)'/g) || []).map(function (id) {
+      return id.slice(1, -1);
+    });
+    var phrases = mascots.map(function (m) { return m.id; });
+
+    return listed.length === 20 &&
+      listed.join(',') === phrases.join(',') &&
+      listed.join(',') === precached.join(',');
+  })(), 'a mascot missing from one of the three lists would crash or go grey');
+
 
   var allGreetings = mascots.every(function (m) {
     return Array.isArray(m.ola) && m.ola.length >= 2;
@@ -350,6 +372,41 @@ function staticTests() {
     /maxTable: 10, excludeOne: false/.test(js) &&
       /maxTable: 12, excludeOne: true/.test(js),
     'excluding the table of 1 from level 2 is an explicit rule');
+
+  check('the four hardest facts are never asked', (function () {
+    var block = js.match(/EXCLUDED_FACTS = \{([^}]*)\}/);
+    if (!block) return false;
+
+    var keys = (block[1].match(/\d+x\d+/g) || []).sort().join(',');
+    if (keys !== '11x11,11x12,12x11,12x12') return false;
+
+    return /if \(EXCLUDED_FACTS\[factKey\(a, b\)\]\) continue;/.test(js);
+  })(), '11x11, 11x12, 12x11 and 12x12 were removed from the level 2-6 pool');
+
+  check('the documented fact count matches the pool', (function () {
+    var levels = read('docs/levels.md');
+    var blocks = js.match(/\{ level: \d[^}]*\}/g) || [];
+    var excluded = (js.match(/EXCLUDED_FACTS = \{([^}]*)\}/) || ['', ''])[1];
+    var skip = excluded.match(/\d+x\d+/g) || [];
+    var counts = {};
+
+    blocks.forEach(function (block) {
+      var level = Number((block.match(/level: (\d)/) || [])[1]);
+      var max = Number((block.match(/maxTable: (\d+)/) || [])[1]);
+      var min = /excludeOne: true/.test(block) ? 2 : 1;
+      var count = 0;
+      for (var a = min; a <= max; a += 1) {
+        for (var b = min; b <= max; b += 1) {
+          if (skip.indexOf(a + 'x' + b) === -1) count += 1;
+        }
+      }
+      counts[level] = count;
+    });
+
+    if (counts[3] !== counts[2] || counts[6] !== counts[2]) return false;
+
+    return new RegExp('\\b' + counts[2] + ' facts remain\\b').test(levels.replace(/\s+/g, ' '));
+  })(), 'docs/levels.md must state the real number of facts asked per level');
 
   check('equations only from level 4', (function () {
     var blocks = js.match(/\{ level: \d[^}]*\}/g) || [];
@@ -816,9 +873,27 @@ async function browserTests(browser) {
     return b.top >= 0 && b.bottom <= window.innerHeight;
   }), 'the play button must never be pushed off screen');
 
-  check('page dots rendered', await page.evaluate(function () {
-    return document.querySelectorAll('#mascotPages i').length > 1;
-  }), 'dots are created after images load');
+  check('all twenty mascots are visible at once', await page.evaluate(function () {
+    var grid = document.getElementById('mascotGrid');
+    var cells = [].slice.call(grid.children);
+    var rows = {}, lefts = {};
+    cells.forEach(function (cell) {
+      var box = cell.getBoundingClientRect();
+      rows[Math.round(box.top)] = 1;
+      lefts[Math.round(box.left)] = 1;
+    });
+    return cells.length === 20 &&
+      Object.keys(rows).length === 4 &&
+      Object.keys(lefts).length === 5 &&
+      grid.scrollWidth <= grid.clientWidth + 1 &&
+      grid.scrollHeight <= grid.clientHeight + 1;
+  }), 'five columns of four rows must fit without a finger swipe');
+
+  check('mascot names are readable, not clipped', await page.evaluate(function () {
+    return [].slice.call(document.querySelectorAll('.mascot-option-name')).every(function (name) {
+      return name.scrollWidth <= name.clientWidth + 1 && name.textContent.trim().length > 0;
+    });
+  }), 'an ellipsised name leaves the child guessing which mascot is which');
 
   check('greeting differs between mascots', await page.evaluate(async function () {
     var grid = document.getElementById('mascotGrid');
@@ -832,26 +907,13 @@ async function browserTests(browser) {
     return new Set(seen).size > 1;
   }), 'mascots must not all say the same line');
 
-  check('carousel scrolls horizontally', await page.evaluate(function () {
+  check('the grid reflows when the mascot changes nothing else', await page.evaluate(function () {
     var grid = document.getElementById('mascotGrid');
-    return grid.scrollWidth > grid.clientWidth + 20;
-  }), 'the row must overflow so more mascots are reachable');
-
-  check('dots follow scroll', await page.evaluate(function () {
-    var grid = document.getElementById('mascotGrid');
-    var dots = document.querySelectorAll('#mascotPages i');
-    grid.scrollLeft = 0;
-    grid.dispatchEvent(new Event('scroll'));
-    var first = Array.prototype.findIndex.call(dots, function (d) {
-      return d.classList.contains('is-active');
-    });
-    grid.scrollLeft = grid.scrollWidth;
-    grid.dispatchEvent(new Event('scroll'));
-    var last = Array.prototype.findIndex.call(dots, function (d) {
-      return d.classList.contains('is-active');
-    });
-    return first === 0 && last === dots.length - 1;
-  }), 'the active dot must track the scroll position');
+    var before = grid.children.length;
+    var button = grid.querySelector('button[data-mascot]');
+    button.click();
+    return grid.children.length === before && grid.scrollWidth <= grid.clientWidth + 1;
+  }), 'selection must not disturb the fixed five-by-four grid');
 
   check('hint hidden at the end of the row', await page.evaluate(function () {
     return document.getElementById('mascotHint').hidden === true;
@@ -1144,8 +1206,8 @@ async function browserTests(browser) {
       var cache = await caches.open(keys[i]);
       total += (await cache.keys()).length;
     }
-    return total >= 30;
-  }), 'the 30 mascots plus the shell must be cached');
+    return total >= 40;
+  }), 'the 20 mascots plus the shell must be cached');
 
   check('countdown reaches zero and reveals', await (async function () {
     await page.evaluate(function () {
@@ -1509,7 +1571,7 @@ async function browserTests(browser) {
     await context.setOffline(false);
     await page.goto('http://localhost:' + PORT + '/', { waitUntil: 'load' });
     await page.waitForTimeout(500);
-    return state.setup && state.mascots === 30 && state.styled && errors.length === before;
+    return state.setup && state.mascots === 20 && state.styled && errors.length === before;
   })(), 'a cached app must render without network and without new errors');
 
   check('no console errors during the session', errors.length === 0, errors.join(' | '));

@@ -47,7 +47,8 @@ goal for this project; clarity and breadth are.
 
 ### Consequences
 
-* Positive: 30 mascots with a uniform visual weight, each an SVG under 100 KB.
+* Positive: 30 mascots with a uniform visual weight, each an SVG under 100 KB. The
+  shipped set was later cut to 20 in iteration 9; the decision itself is unchanged.
 * Positive: credit and licence are documented twice: the upstream file stays
   next to the assets in `assets/mascots/fluent/LICENSE-fluentui-emoji.md`, and
   the root `LICENSE` lists origin, covered files and licence terms under

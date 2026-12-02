@@ -56,14 +56,14 @@
   "screenshots": [
     {
       "src": "assets/screenshot-setup.png",
-      "sizes": "720x1280",
+      "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Escolhe o nome de jogo e o mascote"
     },
     {
       "src": "assets/screenshot-game.png",
-      "sizes": "720x1280",
+      "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Responde às contas com o teu mascote"

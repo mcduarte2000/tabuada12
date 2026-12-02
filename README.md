@@ -18,7 +18,8 @@ GitHub Pages ou Cloudflare Pages.
   e o jogo avança.
 - Repetição inteligente: as contas erradas voltam com prioridade alta e as
   já dominadas com prioridade baixa.
-- Escolha de nome e de mascote (30 animais do Fluent Emoji) no primeiro uso.
+- Escolha de nome e de mascote (20 animais do Fluent Emoji) no primeiro uso: os
+  mascotes aparecem todos de uma vez, em quatro linhas de cinco, sem deslizar.
 - Frases divertidas por mascote, sorteadas sem repetição imediata
   (editáveis em `content.json`).
 - Cronómetro da sessão, acertos, falhas, série e recorde guardados localmente.
@@ -59,7 +60,7 @@ no ecrã principal e abre sem barra do browser. No iPhone e iPad, usar
 *Partilhar → Adicionar ao ecrã principal*.
 
 Depois da primeira visita a app funciona sem rede: o service worker guarda a
-interface, os textos, os 30 mascotes e as músicas.
+interface, os textos, os 20 mascotes e as músicas.
 
 Ao alterar qualquer ficheiro da lista de cache em `sw.js`, aumentar
 `VERSION` para os browsers descarregarem a versão nova.

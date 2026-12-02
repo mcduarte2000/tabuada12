@@ -14,7 +14,7 @@
  */
 'use strict';
 
-var VERSION = 'tabuada12-v15';
+var VERSION = 'tabuada12-v19';
 var SHELL = VERSION + '-shell';
 
 var SHELL_FILES = [
@@ -48,9 +48,7 @@ var SHELL_FILES = [
 var MASCOTS = [
   'gato', 'cao', 'raposa', 'tigre', 'leao', 'macaco', 'urso', 'panda',
   'coelho', 'hamster', 'koala', 'guaxinim', 'preguica', 'lontra', 'ourico',
-  'coruja', 'pinguim', 'pato', 'tartaruga', 'sapo', 'dinossauro', 'dragao',
-  'unicornio', 'polvo', 'borboleta', 'joaninha', 'caranguejo', 'caracol',
-  'baleia', 'golfinho'
+  'coruja', 'pinguim', 'pato', 'tartaruga', 'sapo'
 ];
 
 MASCOTS.forEach(function (id) {

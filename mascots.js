@@ -27,16 +27,6 @@ window.MASCOTS = [
   { id: 'pato',       name: 'Pato-Rico',   img: 'assets/mascots/fluent/pato.svg',       bg: '#eaf3d9', interjeicao: 'Quack',     traco: 'o meu chapéu é o mais elegante do lago' },
   { id: 'tartaruga',  name: 'Casquinha',   img: 'assets/mascots/fluent/tartaruga.svg',  bg: '#e2f1e2', interjeicao: 'Lento e certo', traco: 'levo a casa às costas' },
   { id: 'sapo',       name: 'Saltitão',    img: 'assets/mascots/fluent/sapo.svg',       bg: '#e0f5e2', interjeicao: 'Croac',     traco: 'salto de conta em conta' },
-  { id: 'dinossauro', name: 'Dino',        img: 'assets/mascots/fluent/dinossauro.svg', bg: '#e3f0dd', interjeicao: 'Raaawr',    traco: 'sou grande mas as contas não me assustam' },
-  { id: 'dragao',     name: 'Fumacinha',   img: 'assets/mascots/fluent/dragao.svg',     bg: '#e7e6fb', interjeicao: 'Fuuu',      traco: 'deito fumo só quando erro' },
-  { id: 'unicornio',  name: 'Estrelinha',  img: 'assets/mascots/fluent/unicornio.svg',  bg: '#f7e6fb', interjeicao: 'Shhh',      traco: 'a minha crina brilha com magia' },
-  { id: 'polvo',      name: 'Polvinho',    img: 'assets/mascots/fluent/polvo.svg',      bg: '#ece4fd', interjeicao: 'Blub',      traco: 'tenho oito braços para contar' },
-  { id: 'borboleta',  name: 'Colorida',    img: 'assets/mascots/fluent/borboleta.svg',  bg: '#f3e8fb', interjeicao: 'Flap',      traco: 'as minhas asas têm todas as cores' },
-  { id: 'joaninha',   name: 'Pintinhas',   img: 'assets/mascots/fluent/joaninha.svg',   bg: '#fbe4e4', interjeicao: 'Bzz',       traco: 'trago a sorte sempre comigo' },
-  { id: 'caranguejo', name: 'Pinças',      img: 'assets/mascots/fluent/caranguejo.svg', bg: '#fde3de', interjeicao: 'Clic-clic', traco: 'ando de lado mas penso em frente' },
-  { id: 'caracol',    name: 'Devagarinho', img: 'assets/mascots/fluent/caracol.svg',    bg: '#f0ead8', interjeicao: 'Devagar',   traco: 'devagarinho se vai ao longe' },
-  { id: 'baleia',     name: 'Jorjinha',    img: 'assets/mascots/fluent/baleia.svg',     bg: '#e2edf7', interjeicao: 'Fuuush',    traco: 'jorro água a cada acerto' },
-  { id: 'golfinho',   name: 'Bolhinha',    img: 'assets/mascots/fluent/golfinho.svg',   bg: '#e0eef6', interjeicao: 'Iiii',      traco: 'salto mais alto que a tua resposta' }
 ];
 
 window.FALLBACK_CONTENT = {

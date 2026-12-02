@@ -413,115 +413,31 @@ body {
   color: var(--md-error);
 }
 
-.mascot-scroller {
-  position: relative;
-  margin: 12px -4px 0;
-}
-
-.mascot-scroller::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: -4px;
-  bottom: 10px;
-  width: 30px;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(to right, transparent, var(--md-surface-container-low) 78%);
-  transition: opacity 200ms var(--motion-standard);
-}
-
-.mascot-scroller.can-scroll-right::after { opacity: 1; }
-
-.mascot-pages {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  margin: 8px 0 0;
-  min-height: 8px;
-}
-
-.mascot-pages i {
-  display: block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--md-surface-container-highest);
-  transition: background-color 160ms var(--motion-standard), transform 160ms var(--motion-standard);
-}
-
-.mascot-pages i.is-active {
-  background: var(--md-primary);
-  transform: scale(1.25);
-}
-
-.mascot-pages i.is-near {
-  background: color-mix(in srgb, var(--md-primary) 45%, var(--md-surface-container-highest));
-}
-
-.mascot-hint {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: fit-content;
-  margin: 6px auto 0;
-  padding: 4px 11px 4px 9px;
-  border-radius: 999px;
-  background: var(--md-secondary-container);
-  color: var(--md-on-secondary-container);
-  font-size: 12px;
-  line-height: 1.3;
-  font-weight: 500;
-  letter-spacing: .2px;
-  transition: opacity 200ms var(--motion-standard);
-}
-
-.mascot-hint[hidden] { display: none !important; }
-
-.mascot-hint svg {
-  width: 14px;
-  height: 14px;
-  animation: nudge-right 1.6s var(--motion-standard) infinite;
-}
-
 .mascot-grid {
-  display: flex;
-  gap: 8px;
-  margin: 0;
-  padding: 4px 4px 10px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  touch-action: pan-x;
-  cursor: grab;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
 }
-
-.mascot-grid:active { cursor: grabbing; }
-
-.mascot-grid::-webkit-scrollbar { display: none; }
 
 .mascot-option {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  flex: 0 0 auto;
-  width: 76px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 6px 4px 5px;
+  min-width: 0;
+  padding: 3px 1px 2px;
   border: 1.5px solid transparent;
   border-radius: 16px;
   background: var(--md-surface-container);
   color: var(--md-on-surface);
   font: inherit;
   cursor: pointer;
-  touch-action: pan-x;
+  touch-action: manipulation;
   transition: background-color 150ms var(--motion-standard), border-color 150ms var(--motion-standard), transform 80ms var(--motion-standard);
 }
 
@@ -552,11 +468,11 @@ body {
 
 .mascot-option-name {
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 11px;
-  line-height: 1.3;
+  overflow-wrap: break-word;
+  text-align: center;
+  font-size: clamp(9px, 2.7vw, 10.5px);
+  line-height: 1.15;
+  letter-spacing: -0.2px;
   font-weight: 500;
 }
 
@@ -622,7 +538,7 @@ body {
   flex-direction: column;
 }
 
-.mascot-grid { flex: 0 0 auto; }
+.mascot-grid { flex: 0 1 auto; min-height: 0; }
 
 .avatar {
   flex: none;
@@ -1126,6 +1042,7 @@ input:focus-visible {
 :root[data-theme="dark"] .card { border: 1px solid var(--md-outline-variant); }
 
 @media (max-height: 680px) {
+  body { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
     .top-app-bar { gap: 0; padding-bottom: 6px; }
   .brand-mark { width: 26px; height: 26px; border-radius: 8px; }
   .brand-title { font-size: 19px; }
@@ -1138,8 +1055,10 @@ input:focus-visible {
   .stat { padding: 6px 8px 8px; }
   .stat-value { font-size: 17px; line-height: 1.3; }
   .stat-label { font-size: 10px; letter-spacing: .1px; }
-  .mascot-option { padding: 4px 3px; }
-  .mascot-option-avatar { width: 34px; height: 34px; }
+  .mascot-option { padding: 2px 1px; }
+  .mascot-option-avatar { width: 30px; height: 30px; }
+  .mascot-option-name { line-height: 1.1; }
+  #coachPreview .bubble { font-size: 12.5px; line-height: 1.3; padding: 5px 10px; }
 }
 
 @media (max-width: 380px) {
@@ -1151,7 +1070,7 @@ input:focus-visible {
 @media (max-width: 360px) {
   .question { font-size: 28px; gap: 4px; }
   .mascot-grid { gap: 5px; }
-  .mascot-option-name { font-size: 10px; }
+  .card { padding-left: 10px; padding-right: 10px; }
   .stat-value { font-size: 17px; }
   .stat { padding: 7px 7px 8px; }
 }

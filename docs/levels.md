@@ -45,9 +45,16 @@ streak counter keeps running for the record.
 
 ## Facts per level
 
-Level 1 asks every fact from `1 x 1` to `10 x 10`. Levels 2 to 6 exclude the
-table of 1 entirely: neither `1 x n` nor `n x 1` is asked, so 121 facts remain
-(from 2 to 12 on both sides).
+Level 1 asks every fact from `1 x 1` to `10 x 10`.
+
+Levels 2 to 6 exclude the table of 1 entirely: neither `1 x n` nor `n x 1` is
+asked. Four more facts are removed, `11 x 11`, `11 x 12`, `12 x 11` and
+`12 x 12`, the only ones whose two factors are both above ten. So 117 facts
+remain, and the largest product asked is `10 x 12 = 120`.
+
+The excluded facts are listed in `EXCLUDED_FACTS` at the top of `app.js`. A
+progress entry recorded for one of them before this rule existed is kept but is
+never selected again.
 
 The adaptive weighting described in
 [ADR-0004](./architecture/adr/0004-adaptive-fact-selection.md) still applies

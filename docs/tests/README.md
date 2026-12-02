@@ -43,11 +43,10 @@ defect from returning unnoticed.
 | Title has no ellipsis | The app name must never be abbreviated |
 | Header has no subtitle and a static icon | The mascot belongs beside the speech bubble |
 | Header stacks title above right-aligned actions | Identity left, controls right, two rows |
-| No mandatory scroll snap | Short swipes on Android sprang back to the start |
-| `touch-action: pan-x` on the row | Native horizontal scroll was blocked |
-| Page dots present | The row did not look scrollable |
-| Drag hint present | Same reason |
-| 30 mascots with several greetings each | Every mascot said the same line |
+| Mascot grid is five columns of four rows | The picker fell back to a scrolling row |
+| Mascot grid never scrolls sideways | A carousel returned and hid mascots off screen |
+| Mascot list, phrases and shell agree | A mascot missing from one list crashed or went grey |
+| 20 mascots with several greetings each | Every mascot said the same line |
 | Greetings differ between mascots | Same reason |
 | No unknown placeholders | A typo in `content.json` would print `{foo}` |
 | Single audio toggle | Two overlapping audio controls existed |
@@ -59,6 +58,8 @@ defect from returning unnoticed.
 | Levels documented and coded | The level table drifted from `docs/levels.md` |
 | Level persisted for one year | The child dropped back to level 1 on every visit |
 | Table of 1 excluded from level 2 | A level 2 question could be `1 x 7` |
+| The four hardest facts are never asked | `11 x 11`, `11 x 12`, `12 x 11` and `12 x 12` came back into the pool |
+| Documented fact count matches the pool | `levels.md` claimed a count the selector no longer produced |
 | Equations only from level 4 | Equations leaked into early levels |
 | Timeout counts as a wrong answer | Expiry was free, so waiting beat guessing |
 | Changing mascot keeps the question | The child could re-roll a hard fact |
@@ -143,9 +144,11 @@ Run with Playwright or system Chrome at 360x640.
   policy and the licences, closes on its button, and does not forward digits to
   the game.
 - Acertos renders green and Falhas red, on both the number and the label.
-- The service worker reaches the active state and caches at least 30 entries.
-- After going offline the app still renders, keeps styles and lists all
+- The service worker reaches the active state and caches at least 40 entries.
+- After going offline the app still renders, keeps styles and lists all twenty
   mascots, with no new console errors.
+- The picker shows twenty mascots as four rows of five, with no scrolling in the
+  grid, and no mascot name is clipped.
 - Acertos, Falhas and Recorde each open a dialog **by real mouse click**; only
   those three are buttons, while Tempo and Série are not; the first two report
   the first/second attempt split, the third lists the top ten with dates and

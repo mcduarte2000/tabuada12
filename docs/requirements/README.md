@@ -15,6 +15,7 @@ iteration, written when the iteration closes.
 | 6 | Traditional music, a radio bar and a music page | completed | [iteration-06.md](./iteration-06.md) |
 | 7 | Do not punish a dropped key press | completed | [iteration-07.md](./iteration-07.md) |
 | 8 | Rules that stop the same mistakes happening twice | completed | [iteration-08.md](./iteration-08.md) |
+| 9 | Remove the four hardest facts and shrink the mascot picker | completed | [iteration-09.md](./iteration-09.md) |
 
 ## Why this folder exists
 
