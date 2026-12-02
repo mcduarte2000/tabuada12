@@ -14,7 +14,7 @@
  */
 'use strict';
 
-var VERSION = 'tabuada12-v18';
+var VERSION = 'tabuada12-v19';
 var SHELL = VERSION + '-shell';
 
 var SHELL_FILES = [

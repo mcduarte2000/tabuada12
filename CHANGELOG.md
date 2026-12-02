@@ -17,6 +17,15 @@ As versões correspondem aos commits indicados nas ligações no fim do ficheiro
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-02
+
+### Removido
+
+- **Ficheiros temporários saem do repositório.** Seis ficheiros `.smbdelete`
+  criados por uma partilha de rede entraram por engano no commit da versão
+  1.9.0. Nada disto faz parte do jogo e o padrão `.smbdelete*` passa a ser
+  ignorado pelo Git.
+
 ## [1.9.0] - 2026-12-01
 
 ### Alterado
@@ -427,6 +436,7 @@ Primeira versão publicada.
   créditos.
 
 [Unreleased]: https://github.com/mcduarte2000/tabuada12/compare/v1.8.2...main
+[1.9.1]: https://github.com/mcduarte2000/tabuada12/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/mcduarte2000/tabuada12/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/mcduarte2000/tabuada12/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/mcduarte2000/tabuada12/compare/v1.8.0...v1.8.1
